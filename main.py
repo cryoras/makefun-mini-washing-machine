@@ -3,6 +3,7 @@
 The machine treats a forgotten tissue as evidence to circulate through the
 wash. Keep the entry within 280 characters and write its exact UTF-8 bytes,
 without appending a line ending.
+A washing-machine keyword keeps the voice specific to the laundry.
 """
 
 import os
@@ -24,6 +25,8 @@ def validate_entry(text: str) -> bytes:
         character in text for character in "!?"
     ):
         raise ValueError("Use one sentence ending in exactly one period.")
+    if not any(word in text.casefold() for word in ("drum", "spin", "rinse", "lint", "detergent")):
+        raise ValueError("The entry must include a washing-machine word: drum, spin, rinse, lint, or detergent.")
     return text.encode("utf-8", errors="strict")
 
 
